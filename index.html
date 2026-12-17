@@ -231,6 +231,37 @@
     .research-desc { color: var(--muted); font-size: .9rem; }
     .research-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
     .research-link { display: inline-block; margin-top: 1rem; font-size: .82rem; color: var(--accent); font-weight: 500; }
+    /* ── Projects ── */
+    #projects { border-top: 1px solid var(--border); }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.2rem; }
+    .project-card {
+      position: relative; display: flex; flex-direction: column;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 1.6rem;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .project-card:hover, .project-card:focus-within { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .project-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .project-name { font-family: var(--mono); font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    /* Stretched link: the whole card opens the project site */
+    .project-name::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+    .project-name:focus-visible { outline: none; }
+    .project-card:focus-within .project-name, .project-card:hover .project-name { color: var(--accent); }
+    .project-open { font-size: .85rem; color: var(--muted); transition: color .2s, transform .2s; }
+    .project-card:hover .project-open { color: var(--accent); transform: translate(2px, -2px); }
+    .project-meta { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin: .3rem 0 .9rem; }
+    .project-tagline { font-size: .93rem; font-weight: 500; color: var(--text); margin-bottom: .5rem; }
+    .project-desc { font-size: .85rem; color: var(--muted); }
+    .project-install {
+      font-family: var(--mono); font-size: .78rem; color: var(--accent2);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: .4rem .7rem; margin-top: 1rem;
+    }
+    .project-install::before { content: '$ '; color: var(--muted); }
+    .project-card .research-tags { margin-top: 1rem; }
+    .project-links { display: flex; gap: 1rem; margin-top: auto; padding-top: 1.1rem; }
+    .project-links a { position: relative; z-index: 1; font-size: .82rem; color: var(--accent); font-weight: 500; }
+    .project-links a:hover { text-decoration: underline; }
     .tag {
       font-size: .73rem; font-family: var(--mono);
       padding: .2rem .65rem; border-radius: 99px;
@@ -408,10 +439,13 @@
     @media (max-width: 500px) { .beyond-strip { grid-template-columns: 1fr; } }
 
     /* ── Responsive ── */
-    @media (max-width: 700px) {
+    /* Nav collapses earlier than the rest: 9 links need ~1000px */
+    @media (max-width: 980px) {
       .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1rem 2rem; gap: 1rem; }
       .nav-links.open { display: flex; }
       .nav-burger { display: flex; }
+    }
+    @media (max-width: 700px) {
       .about-grid { grid-template-columns: 1fr; }
       .contact-box { padding: 2rem 1.4rem; }
     }
@@ -570,6 +604,42 @@
         <a href="{{ col.link.url }}" class="research-link" target="_blank" rel="noopener">{{ col.link.label }} →</a>
         {% endif %}
       </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">{{ s.projects.label }}</p>
+    <h2 class="section-title reveal">{{ s.projects.title_main }} <span>{{ s.projects.title_accent }}</span></h2>
+    <div class="project-grid">
+      {% for p in s.projects.items %}
+      <article class="project-card reveal">
+        <div class="project-head">
+          <a href="{{ p.url }}" class="project-name" target="_blank" rel="noopener" aria-label="{{ p.name }} (opens in a new tab)">{{ p.name }}</a>
+          <span class="project-open" aria-hidden="true">↗</span>
+        </div>
+        {% if p.meta %}<div class="project-meta">{{ p.meta }}</div>{% endif %}
+        {% if p.tagline %}<div class="project-tagline">{{ p.tagline }}</div>{% endif %}
+        {% if p.desc %}<div class="project-desc">{{ p.desc }}</div>{% endif %}
+        {% if p.install %}<div class="project-install">{{ p.install }}</div>{% endif %}
+        {% if p.tags %}
+        <div class="research-tags">
+          {% for tag in p.tags %}
+          <span class="tag tag-{{ tag.color }}">{{ tag.label }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if p.links %}
+        <div class="project-links">
+          {% for l in p.links %}
+          <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
       {% endfor %}
     </div>
   </div>

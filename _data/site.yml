@@ -18,6 +18,8 @@ nav:
     href: "#experience"
   - label: Research
     href: "#research"
+  - label: Projects
+    href: "#projects"
   - label: Skills
     href: "#skills"
   - label: Grades
@@ -213,6 +215,41 @@ research:
           - {label: "Computing 101 💻", color: purple}
           - {label: "Playing With Programs 🔤", color: orange}
         link: {label: "pwn.college/hacker/176715", url: "https://pwn.college/hacker/176715"}
+
+# Open-source packages / projects. Add one entry per project: the whole
+# card links to `url` (opens in a new tab); `links` are optional extra
+# buttons (repo, PyPI, docs, ...). `install` is optional.
+projects:
+  label: "// projects"
+  title_main: "Open-Source"
+  title_accent: "Projects"
+  items:
+    - name: "specprism"
+      url: "https://yamaceay.github.io/specprism/"
+      meta: "Python package &nbsp;·&nbsp; v0.5"
+      tagline: "Know what changed in your API and code, why, and whether it may ship."
+      desc: "Normalizes OpenAPI 3.x specs to a stable intermediate representation and diffs them as plain YAML. Annotate the changes you expect, surface the rest."
+      install: "pip install specprism"
+      tags:
+        - {label: "OpenAPI", color: blue}
+        - {label: "API Diffing", color: green}
+        - {label: "CI / Release Gates", color: purple}
+      links:
+        - {label: "GitHub", url: "https://github.com/yamaceay/specprism"}
+        - {label: "PyPI", url: "https://pypi.org/project/specprism/"}
+    - name: "bayesq"
+      url: "https://yamaceay.github.io/bayes/"
+      meta: "Python package &nbsp;·&nbsp; v0.3"
+      tagline: "Query Bayesian networks the way you write them: P(X&nbsp;|&nbsp;e)."
+      desc: "Define network structures, run inference and query probabilities with notation that reads like the maths, built on top of numpy."
+      install: "pip install bayesq"
+      tags:
+        - {label: "Bayesian Networks", color: blue}
+        - {label: "Probabilistic Inference", color: green}
+        - {label: "numpy", color: orange}
+      links:
+        - {label: "GitHub", url: "https://github.com/yamaceay/bayes"}
+        - {label: "PyPI", url: "https://pypi.org/project/bayesq/"}
 
 skills:
   label: "// skills"
