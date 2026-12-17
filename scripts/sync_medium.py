@@ -49,6 +49,18 @@ def strip_tracking_pixel(content):
     return re.sub(r'<img[^>]*medium\.com/_/stat[^>]*>', "", content)
 
 
+def post_key(url):
+    """Stable identity of a Medium post: the hex ID at the end of its URL.
+
+    The domain/path in front of it can change (e.g. a publication moving
+    from its custom domain to medium.com/<publication>/), the ID doesn't.
+    Falls back to the full URL when there is no ID.
+    """
+    url = url.split("?")[0].rstrip("/")
+    m = re.search(r"-([0-9a-f]{8,16})$", url)
+    return m.group(1) if m else url
+
+
 def existing_original_urls():
     urls = set()
     if not os.path.isdir(POSTS_DIR):
@@ -60,7 +72,7 @@ def existing_original_urls():
             text = f.read(2000)
         m = re.search(r'^original_url:\s*"([^"]+)"', text, re.MULTILINE)
         if m:
-            urls.add(m.group(1))
+            urls.add(post_key(m.group(1)))
     return urls
 
 
@@ -84,7 +96,7 @@ def main():
 
     for item in root.findall("./channel/item"):
         link = (item.findtext("link") or "").split("?")[0]
-        if not link or link in seen:
+        if not link or post_key(link) in seen:
             continue
         if not is_visible(link, include, exclude):
             skipped += 1
